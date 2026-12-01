@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Anshu Addakula",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 225.64, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -47.7, "left": 493.8, "attrs": {} },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd1",
+      "top": -22.4,
+      "left": -224.8,
+      "attrs": { "pins": "i2c" }
+    },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": 538.36, "left": -768, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc2", "top": -56.84, "left": -364.8, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": -105.6, "left": -365.4, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "green", [ "h-76.65", "v-124.8", "h268.8", "v249.6", "h57.6" ] ],
+    [ "esp:GND.1", "dht1:GND", "black", [ "h-76.65", "v115.2", "h403.2", "v19.2" ] ],
+    [ "gnd1:GND", "lcd1:GND", "black", [ "v-9.6", "h76.8", "v115.2", "h0" ] ],
+    [ "lcd1:SDA", "esp:21", "yellow", [ "h-76.8", "v-211", "h691.2", "v288" ] ],
+    [ "vcc2:VCC", "lcd1:VCC", "red", [ "v48", "h134.4" ] ],
+    [ "lcd1:SCL", "esp:22", "green", [ "h-105.6", "v-249.3", "h691.2", "v259.2" ] ],
+    [ "esp:15", "dht1:SDA", "blue", [ "v9.6", "h201.6" ] ]
+  ],
+  "dependencies": {}
+}
